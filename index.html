@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Server Update Log</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+        background: radial-gradient(circle at top, #111, #000);
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    /* Loading Screen */
+    #loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 9999;
+    }
+
+    .spinner {
+        width: 60px;
+        height: 60px;
+        border: 4px solid rgba(255,255,255,0.1);
+        border-top: 4px solid #00ffcc;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    #loader p {
+        margin-top: 15px;
+        font-size: 14px;
+        opacity: 0.7;
+    }
+
+    /* Main container */
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(0,255,200,0.1);
+        animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #00ffcc;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        margin-top: 20px;
+        color: #00ffcc;
+        font-size: 18px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 5px;
+    }
+
+    ul {
+        list-style: none;
+        margin-top: 10px;
+    }
+
+    li {
+        padding: 6px 0;
+        opacity: 0.85;
+        transition: 0.3s;
+    }
+
+    li:hover {
+        opacity: 1;
+        transform: translateX(5px);
+        color: #00ffcc;
+    }
+
+    .rule {
+        margin-top: 15px;
+        padding: 10px;
+        background: rgba(255,0,0,0.1);
+        border-left: 3px solid #ff4d4d;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            margin: 20px;
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="spinner"></div>
+    <p>Cargando actualización...</p>
+</div>
+
+<div class="container" id="content" style="display:none;">
+    <h1>UPDATE LOG</h1>
+
+    <h2>Mods eliminados</h2>
+    <ul>
+        <li>Sophisticated Backpack</li>
+        <li>Sophisticated Core</li>
+        <li>Paraglinder</li>
+        <li>Tide 2</li>
+    </ul>
+
+    <h2>Mods añadidos</h2>
+    <ul>
+        <li>Entity Model</li>
+        <li>Entity Texture</li>
+        <li>Aquaculture</li>
+        <li>Aquaculture Delights</li>
+        <li>Gliders</li>
+        <li>Hang Glider</li>
+        <li>Monster Expansion</li>
+        <li>Mowzie’s Mobs</li>
+        <li>Many Doors Ideas</li>
+        <li>Chisel</li>
+    </ul>
+
+    <h2>Notas:</h2>
+    <ul>
+        <li>VoteDay añadido</li>
+        <li>Actualizado a Java 17</li>
+        <li>Primeras Misiones ya disponibles</li>
+    </ul>
+
+    <h2>Cambios importantes</h2>
+    <div class="rule">
+        Se permite tener mochilas de cualquier material, pero SOLO 1 por jugador.
+        Si se detecta más de una en inventario, será removida automáticamente.
+    </div>
+</div>
+
+<script>
+    window.onload = () => {
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("content").style.display = "block";
+        }, 1800);
+    };
+</script>
+
+</body>
+</html>
